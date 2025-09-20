@@ -1,0 +1,228 @@
+creación par de claves
+
+{
+    "KeyPairs": [
+        {
+            "KeyPairId": "key-06acb6aaeaa54175a",
+            "KeyType": "rsa",
+            "Tags": [],
+            "CreateTime": "2025-09-16T14:58:28.310000+00:00",
+            "KeyName": "MyKeyPair",
+            "KeyFingerprint": "47:8c:bf:12:dd:02:8f:30:f2:0b:32:79:56:81:57:f9:68:3c:ec:09"
+        }
+    ]
+}
+
+Creación grupo de seguridad
+
+{
+    "GroupId": "sg-058177166d4707eeb",
+    "SecurityGroupArn": "arn:aws:ec2:us-east-1:654654193208:security-group/sg-058177166d4707eeb"
+}
+
+
+
+PS C:\Users\Sebastian> aws ec2 describe-security-groups --group-ids sg-08bd760c0b3b5feae
+{
+    "SecurityGroups": [
+        {
+            "GroupId": "sg-058177166d4707eeb",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "VpcId": "vpc-088b6c99407045f9f",
+            "SecurityGroupArn": "arn:aws:ec2:us-east-1:654654193208:security-group/sg-058177166d4707eeb",
+            "OwnerId": "654654193208",
+            "GroupName": "my-sg-cli",
+            "Description": "My security group",
+            "IpPermissions": []
+        }
+    ]
+}
+
+
+
+abrir puertos en el grupo de seguridad
+
+PS C:\Users\Sebastian> aws ec2 authorize-security-group-ingress --group-id sg-08bd760c0b3b5feae --protocol tcp --port 3389 --cidr 0.0.0.0/0
+{
+    "Return": true,
+    "SecurityGroupRules": [
+        {
+            "SecurityGroupRuleId": "sgr-0e2d3fb95e6f027e0",
+            "GroupId": "sg-08bd760c0b3b5feae",
+            "GroupOwnerId": "654654193208",
+            "IsEgress": false,
+            "IpProtocol": "tcp",
+            "FromPort": 3389,
+            "ToPort": 3389,
+            "CidrIpv4": "0.0.0.0/0",
+            "SecurityGroupRuleArn": "arn:aws:ec2:us-east-1:654654193208:security-group-rule/sgr-0e2d3fb95e6f027e0"
+        }
+    ]
+}
+
+PS C:\Users\Sebastian> aws ec2 authorize-security-group-ingress --group-id sg-08bd760c0b3b5feae --protocol tcp --port 22 --cidr 0.0.0.0/0
+{
+    "Return": true,
+    "SecurityGroupRules": [
+        {
+            "SecurityGroupRuleId": "sgr-06917453c12837896",
+            "GroupId": "sg-08bd760c0b3b5feae",
+            "GroupOwnerId": "654654193208",
+            "IsEgress": false,
+            "IpProtocol": "tcp",
+            "FromPort": 22,
+            "ToPort": 22,
+            "CidrIpv4": "0.0.0.0/0",
+            "SecurityGroupRuleArn": "arn:aws:ec2:us-east-1:654654193208:security-group-rule/sgr-06917453c12837896"
+        }
+    ]
+}
+
+
+Creación instancia EC2
+
+
+{
+    "ReservationId": "r-0b66bdbadaa3c28b9",
+    "OwnerId": "654654193208",
+    "Groups": [],
+    "Instances": [
+        {
+            "Architecture": "x86_64",
+            "BlockDeviceMappings": [],
+            "ClientToken": "6598a742-0729-4743-8515-d3f6e1f1c9af",
+            "EbsOptimized": false,
+            "EnaSupport": true,
+            "Hypervisor": "xen",
+            "NetworkInterfaces": [
+                {
+                    "Attachment": {
+                        "AttachTime": "2025-09-16T14:31:40+00:00",
+                        "AttachmentId": "eni-attach-04746d7da12923057",
+                        "DeleteOnTermination": true,
+                        "DeviceIndex": 0,
+                        "Status": "attaching",
+                        "NetworkCardIndex": 0
+                    },
+                    "Description": "",
+                    "Groups": [
+                        {
+                            "GroupId": "sg-08bd760c0b3b5feae",
+                            "GroupName": "my-sg-cli"
+                        }
+                    ],
+                    "Ipv6Addresses": [],
+                    "MacAddress": "16:ff:e1:ee:27:85",
+                    "NetworkInterfaceId": "eni-09b947d9523bc514e",
+                    "OwnerId": "654654193208",
+                    "PrivateDnsName": "ip-172-31-71-247.ec2.internal",
+                    "PrivateIpAddress": "172.31.71.247",
+                    "PrivateIpAddresses": [
+                        {
+                            "Primary": true,
+                            "PrivateDnsName": "ip-172-31-71-247.ec2.internal",
+                            "PrivateIpAddress": "172.31.71.247"
+                        }
+                    ],
+                    "SourceDestCheck": true,
+                    "Status": "in-use",
+                    "SubnetId": "subnet-08443321cab1a4267",
+                    "VpcId": "vpc-088b6c99407045f9f",
+                    "InterfaceType": "interface",
+                    "Operator": {
+                        "Managed": false
+                    }
+                }
+            ],
+            "RootDeviceName": "/dev/xvda",
+            "RootDeviceType": "ebs",
+            "SecurityGroups": [
+                {
+                    "GroupId": "sg-08bd760c0b3b5feae",
+                    "GroupName": "my-sg-cli"
+                }
+            ],
+            "SourceDestCheck": true,
+            "StateReason": {
+                "Code": "pending",
+                "Message": "pending"
+            },
+            "VirtualizationType": "hvm",
+            "CpuOptions": {
+                "CoreCount": 1,
+                "ThreadsPerCore": 1
+            },
+            "CapacityReservationSpecification": {
+                "CapacityReservationPreference": "open"
+            },
+            "MetadataOptions": {
+                "State": "pending",
+                "HttpTokens": "required",
+                "HttpPutResponseHopLimit": 2,
+                "HttpEndpoint": "enabled",
+                "HttpProtocolIpv6": "disabled",
+                "InstanceMetadataTags": "disabled"
+            },
+            "EnclaveOptions": {
+                "Enabled": false
+            },
+            "BootMode": "uefi-preferred",
+            "PrivateDnsNameOptions": {
+                "HostnameType": "ip-name",
+                "EnableResourceNameDnsARecord": false,
+                "EnableResourceNameDnsAAAARecord": false
+            },
+            "MaintenanceOptions": {
+                "AutoRecovery": "default",
+                "RebootMigration": "default"
+            },
+            "CurrentInstanceBootMode": "legacy-bios",
+            "Operator": {
+                "Managed": false
+            },
+            "InstanceId": "i-0fa1cc587299ead54",
+            "ImageId": "ami-0b09ffb6d8b58ca91",
+            "State": {
+                "Code": 0,
+                "Name": "pending"
+            },
+            "PrivateDnsName": "ip-172-31-71-247.ec2.internal",
+            "PublicDnsName": "",
+            "StateTransitionReason": "",
+            "KeyName": "MyKeyPair",
+            "AmiLaunchIndex": 0,
+            "ProductCodes": [],
+            "InstanceType": "t2.micro",
+            "LaunchTime": "2025-09-16T14:31:40+00:00",
+            "Placement": {
+                "AvailabilityZoneId": "use1-az5",
+                "GroupName": "",
+                "Tenancy": "default",
+                "AvailabilityZone": "us-east-1f"
+            },
+            "Monitoring": {
+                "State": "disabled"
+            },
+            "SubnetId": "subnet-08443321cab1a4267",
+            "VpcId": "vpc-088b6c99407045f9f",
+            "PrivateIpAddress": "172.31.71.247"
+        }
+    ]
+}
+
+
+
+
+
